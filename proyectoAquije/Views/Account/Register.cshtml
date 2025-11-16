@@ -1,0 +1,72 @@
+﻿@model proyectoAquije.Models.UsuarioModel;
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-0 text-center">
+                    <h4 class="mb-0 text-secondary fw-semibold">Registro de Usuario</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <form asp-action="Register" method="post">
+                        <div class="mb-3">
+                            <label asp-for="nombre" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-person"></i>
+                                </span>
+                                <input asp-for="nombre" class="form-control" />
+                            </div>
+                            <span asp-validation-for="nombre" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="correo" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                                <input asp-for="correo" class="form-control" type="email" />
+                            </div>
+                            <span asp-validation-for="correo" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="clave" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                                <input asp-for="clave" class="form-control" type="password" />
+                            </div>
+                            <span asp-validation-for="clave" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                Registrar
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                                Volver al inicio
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer text-muted text-center small">
+                    Campos marcados son obligatorios
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
